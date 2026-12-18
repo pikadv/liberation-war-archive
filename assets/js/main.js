@@ -1,8 +1,3 @@
-// Live date and time (footer)
-function updateDateTime(){var el=document.getElementById('liveDateTime');if(!el)return;
- el.textContent=new Date().toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});}
-updateDateTime();setInterval(updateDateTime,1000);
-
 // Simple form validation with success message
 document.querySelectorAll('form[data-validate]').forEach(function(form){
  form.addEventListener('submit',function(e){e.preventDefault();
@@ -16,15 +11,6 @@ document.querySelectorAll('form[data-validate]').forEach(function(form){
    document.getElementById('confirmDialog').showModal();form.reset();return;}
   if(msg){msg.className='form-message alert alert-success mt-3';msg.textContent='Thank you. Your submission has been received.';}
   form.reset();});});
-
-// Filter cards by select values: data-filter-target + data-* on cards
-document.querySelectorAll('[data-filter]').forEach(function(sel){
- sel.addEventListener('change',function(){
-  var selects=document.querySelectorAll('[data-filter]');
-  document.querySelectorAll('.filter-card').forEach(function(card){
-   var show=true;
-   selects.forEach(function(s){if(s.value!=='all'&&card.dataset[s.dataset.filter]!==s.value)show=false;});
-   card.style.display=show?'':'none';});});});
 
 // Detail modal from button data attributes
 var detailModal=document.getElementById('detailModal');
